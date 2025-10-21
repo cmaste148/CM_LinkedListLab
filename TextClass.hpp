@@ -39,7 +39,7 @@ public:
     bool findRemove(char value);
     std::string displayList();
     // Advanced Lab
-    void append(const TextClass * otherList);
+    void append(const TextClass& otherList);
     bool findNext(char value);
     void removeLast();
     void insertLast(char value);

@@ -224,7 +224,7 @@ std::string TextClass::displayList()
     return buffer;
 }
 
-void TextClass::append(const TextClass *otherList)
+void TextClass::append(const TextClass& otherList)
 {
 
 }
