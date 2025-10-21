@@ -9,13 +9,12 @@
 
 class Link
 {
-    std::string value;
+    char value;
     Link * nextLink = nullptr;
     Link * previousLink = nullptr;
 public:
-    Link(std::string value, Link * nextLink = nullptr, Link * previousLink = nullptr);
-    std::string getValue();
-
+    Link(char value, Link * nextLink = nullptr, Link * previousLink = nullptr);
+    char getValue();
     Link* getNextLink();
     void setNextLink(Link * nextLink);
     Link* getPreviousLink();
@@ -28,22 +27,22 @@ class TextClass
     Link * tail;
 
 public:
-    TextClass(Link * head, Link * tail);
+    TextClass(Link * head = nullptr, Link * tail = nullptr);
     ~TextClass();
-    void addHead(std::string value);
-    void addTail(std::string value);
-    std::string getHead();
-    std::string getTail();
+    void addHead(char value);
+    void addTail(char value);
+    char getHead();
+    char getTail();
     void removeHead();
     void removeTail();
-    bool find(std::string value);
-    bool findRemove(std::string value);
+    bool find(char value);
+    bool findRemove(char value);
     std::string displayList();
     // Advanced Lab
     void append(const TextClass * otherList);
-    bool findNext(std::string value);
+    bool findNext(char value);
     void removeLast();
-    void insertLast(std::string value);
+    void insertLast(char value);
 
     bool isEmpty();
 };

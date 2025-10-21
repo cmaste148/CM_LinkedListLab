@@ -10,7 +10,7 @@
 #include <iostream>
 
 // basic tests
-#define TEST_HEAD
+//#define TEST_HEAD
 //#define TEST_TAIL
 //#define TEST_QUEUE
 //#define TEST_DISPLAY
@@ -18,7 +18,7 @@
 //#define TEST_FIND_REMOVE
 
 // advanced tests
-//#define TEST_APPEND
+#define TEST_APPEND
 //#define TEST_FIND_NEXT
 //#define TEST_REMOVE_LAST
 //#define TEST_INSERT_LAST
@@ -40,6 +40,7 @@ int main() {
   for (int i = 0; i < ADD_HEAD; i++) {
     head.addHead(heads[i]);
   }
+
   std::cout << " removing and displaying them" << std::endl;
   std::cout << " expected e d c b a" << std::endl;
   std::cout << " actually ";
@@ -47,6 +48,7 @@ int main() {
     std::cout << head.getHead() << " ";
     head.removeHead();
   }
+
   std::cout << "\n" << std::endl;
 
   std::cout << "Now reading an extra value " << std::endl;
