@@ -91,7 +91,6 @@ void TextClass::addTail(char value)
 
 char TextClass::getHead()
 {
-    //std::cout << head->getValue();
     if (isEmpty())
     {
         throw std::out_of_range ("Empty List");
@@ -205,7 +204,7 @@ bool TextClass::findRemove(char value)
 
 std::string TextClass::displayList()
 {
-    std::string buffer = "";
+    std::string buffer;
     if (isEmpty())
     {
         buffer = "Empty List";
@@ -226,22 +225,144 @@ std::string TextClass::displayList()
 
 void TextClass::append(const TextClass& otherList)
 {
-
+    Link* otherHead = otherList.head;
+    while (otherHead != nullptr)
+    {
+        char temp = otherHead->getValue();
+        this->addTail(temp);
+        otherHead = otherHead->getNextLink();
+    }
 }
 
 bool TextClass::findNext(char value)
 {
-    return false;
+    bool found = false;
+
+
+    if (reference == nullptr || reference->getValue() != value)
+    {
+        Link* currentLink = head;
+        do
+        {
+            if (currentLink->getValue() == value)
+            {
+                found = true;
+            }
+            else
+            {
+                currentLink = currentLink->getNextLink();
+            }
+        } while (currentLink != nullptr && !found);
+        reference = currentLink;
+        return found;
+    }
+    else
+    {
+        Link* currentLink = reference;
+        bool wrapped = false;
+        do
+        {
+            if (wrapped == false)
+            {
+                if (currentLink->getValue() == value && currentLink != reference)
+                {
+                    found = true;
+                }
+                else if(currentLink->getNextLink() == nullptr)
+                {
+                    currentLink = head;
+                    wrapped = true;
+                }
+                else
+                {
+                    currentLink = currentLink->getNextLink();
+                }
+            }
+            else
+            {
+                if (currentLink->getValue() == value && currentLink != reference)
+                {
+                    found = true;
+                }
+                else
+                {
+                    currentLink = currentLink->getNextLink();
+                }
+            }
+        } while (currentLink != nullptr && !found);
+        reference = currentLink;
+        return found;
+    }
 }
 
 void TextClass::removeLast()
 {
+    if (reference == nullptr)
+    {
+        return;
+    }
+    Link* next = reference->getNextLink();
+    Link* prev = reference->getPreviousLink();
 
+    next->setPreviousLink(prev);
+    prev->setNextLink(next);
+    reference = nullptr;
 }
 
 void TextClass::insertLast(char value)
 {
+    if(reference == nullptr)
+    {
+        return;
+    }
+    Link* prev = reference->getPreviousLink();
+    Link* newLink = new Link(value, reference, prev);
+    prev->setNextLink(newLink);
+    reference->setPreviousLink(newLink);
+}
 
+void TextClass::thinkSolve(const TextClass &otherList)
+{
+    this->append(otherList);
+    this->findNext('I');
+    this->findNext('I');
+    this->removeLast();
+    this->findNext(' ');
+    this->findNext(' ');
+    this->findNext(' ');
+    this->findNext(' ');
+    this->removeLast();
+    this->findNext('l');
+    this->findNext('l');
+    this->removeLast();
+    this->findNext('i');
+    this->findNext('i');
+    this->removeLast();
+    this->findNext('k');
+    this->findNext('k');
+    this->removeLast();
+    this->findNext('e');
+    this->findNext('e');
+    this->findNext('e');
+    this->removeLast();
+    this->findNext(' ');
+    this->findNext(' ');
+    this->findNext(' ');
+    this->findNext(' ');
+    this->removeLast();
+    this->findNext('t');
+    this->findNext('t');
+    this->removeLast();
+    this->findNext('o');
+    this->findNext('o');
+    this->findNext('o');
+    this->removeLast();
+    this->findNext('d');
+    this->findNext( 'd');
+    this->insertLast('a');
+    this->insertLast('n');
+    this->insertLast('d');
+    this->insertLast(' ');
 }
 
 //*****USEFUL_FUNCTIONS*****//

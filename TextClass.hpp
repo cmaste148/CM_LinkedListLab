@@ -25,6 +25,7 @@ class TextClass
 {
     Link * head;
     Link * tail;
+    Link * reference = nullptr;
 
 public:
     TextClass(Link * head = nullptr, Link * tail = nullptr);
@@ -43,6 +44,8 @@ public:
     bool findNext(char value);
     void removeLast();
     void insertLast(char value);
+
+    void thinkSolve(const TextClass& otherList);
 
     bool isEmpty();
 };
